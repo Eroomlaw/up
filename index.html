@@ -8,7 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="개인회생, 늦으면 손해입니다 | 이룸 법률사무소" />
   <meta property="og:description" content="당근 앱 부산지역 최다 댓글 · 수천 건 인가 노하우 · 부산회생법원 정문 앞 이룸 법률사무소 개인회생·파산센터(1533-0560)" />
-  <meta property="og:image" content="images/변호사-이미지.webp" />
+  <meta property="og:image" content="images/변호사_이미지.jpg" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -95,7 +95,7 @@
       padding-bottom: 88px;
     }
 
-    /* 상단 고정 헤더: 인앱 브라우저 좁은 폭에서도 줄바꿈 없이 한 줄 유지 */
+    /* 상단 고정 헤더 */
     .topbar {
       position: sticky;
       top: 0;
@@ -252,131 +252,53 @@
       margin-top: 8px;
     }
 
-    /* 과잉 배지·자동 타이핑 없는 담백한 2x2 업종 선택 탭 + 부드러운 크로스페이드 카드 */
-    .case-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .case-tab-btn {
-      padding: 11px 10px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: #cbd5e1;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .case-tab-btn.active {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: #ffffff;
-      font-weight: 800;
-    }
-
-    .showcase-card {
-      border-radius: 20px;
-      overflow: hidden;
-      background: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 16px 36px rgba(8, 21, 32, 0.24);
-      margin-bottom: 24px;
-    }
-
-    .showcase-stage {
+    /* 순수 이미지 자동 전환 쇼케이스 (상황 설명·배지·탭 없이 잔상 효과로 빠르게 자동 전환) */
+    .pure-auto-card {
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      background: #f8fafc;
+      border-radius: 22px;
       overflow: hidden;
+      background: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 40px rgba(8, 21, 32, 0.28);
+      margin: 22px 0 26px;
     }
 
-    .showcase-slide {
+    .pure-slide {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transform: scale(1.015);
-      transition: opacity 0.45s ease, transform 0.55s ease;
+      transform: scale(1.04) translateX(10px);
+      filter: blur(4px);
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.55s ease;
+      z-index: 1;
       pointer-events: none;
     }
 
-    .showcase-slide.active {
+    /* 직전 장이 잔상처럼 살짝 남아 있다가 사라지는 레이어 */
+    .pure-slide.is-ghost {
+      opacity: 0.28;
+      transform: scale(0.985) translateX(-14px);
+      filter: blur(6px);
+      z-index: 2;
+      transition:
+        opacity 0.65s ease-out,
+        transform 0.65s ease-out,
+        filter 0.65s ease-out;
+    }
+
+    .pure-slide.is-active {
       opacity: 1;
-      transform: scale(1);
-    }
-
-    .showcase-caption {
-      padding: 20px 22px 22px;
-      background: #0c1d2c;
-      color: #ffffff;
-    }
-
-    .showcase-caption.hope-caption {
-      background: #ffffff;
-      color: var(--navy);
-      border-top: 1px solid #eef2f7;
-    }
-
-    .caption-role {
-      display: block;
-      font-size: 13px;
-      font-weight: 800;
-      color: #ff9d52;
-      margin-bottom: 6px;
-    }
-
-    .showcase-caption.hope-caption .caption-role {
-      color: var(--orange);
-    }
-
-    .caption-copy {
-      font-size: clamp(19px, 5vw, 22px);
-      font-weight: 900;
-      line-height: 1.42;
-      letter-spacing: -0.025em;
-      transition: opacity 0.25s ease;
-    }
-
-    .caption-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 14px;
-    }
-
-    .caption-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.28);
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      transition: width 0.2s ease, background 0.2s ease;
-    }
-
-    .caption-dot.active {
-      width: 20px;
-      background: var(--orange-bright);
-    }
-
-    .showcase-caption.hope-caption .caption-dot {
-      background: #cbd5e1;
-    }
-
-    .showcase-caption.hope-caption .caption-dot.active {
-      background: var(--orange);
+      transform: scale(1) translateX(0);
+      filter: blur(0);
+      z-index: 3;
     }
 
     /* 속도감 타이포그래피 배너 */
@@ -452,6 +374,7 @@
       margin-bottom: 20px;
       border: 1px solid var(--cream-border);
       box-shadow: 0 12px 28px rgba(15, 37, 55, 0.1);
+      background: #ffffff;
     }
 
     .lawyer-card img {
@@ -591,7 +514,7 @@
       color: var(--muted);
     }
 
-    /* 버튼 & 넉넉한 여백의 상담 신청 폼 */
+    /* 버튼 & 상담 신청 폼 */
     .btn-primary {
       display: block;
       width: 100%;
@@ -666,7 +589,6 @@
       padding-left: 2px;
     }
 
-    /* 2x2 그리드로 글자 잘림 없이 여유 있게 배치 */
     .filter-chip-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -899,31 +821,12 @@
         이미 시작된 빚의 굴레를 벗어나려면 누군가의 도움이 필요합니다.
       </p>
 
-      <!-- 과잉 배지·자동타이핑 없이 직접 탭/스와이프로 보는 비포 4인 -->
-      <div class="case-tabs" id="beforeTabs">
-        <button type="button" class="case-tab-btn active" data-idx="0">카페 사장님</button>
-        <button type="button" class="case-tab-btn" data-idx="1">식당 사장님</button>
-        <button type="button" class="case-tab-btn" data-idx="2">배달 사장님</button>
-        <button type="button" class="case-tab-btn" data-idx="3">꽃집 사장님</button>
-      </div>
-
-      <div class="showcase-card" id="beforeShowcase">
-        <div class="showcase-stage">
-          <img class="showcase-slide active" src="images/커피숍-이미지.webp" alt="급하게 달려오는 커피숍 사장님" />
-          <img class="showcase-slide" src="images/식당-이미지.webp" alt="급하게 달려오는 식당 사장님" />
-          <img class="showcase-slide" src="images/배달-이미지.webp" alt="급하게 달려오는 배달 사장님" />
-          <img class="showcase-slide" src="images/꽃집-이미지.webp" alt="급하게 달려오는 꽃집 사장님" />
-        </div>
-        <div class="showcase-caption">
-          <span class="caption-role" id="beforeRole">카페 자영업자</span>
-          <div class="caption-copy" id="beforeCopy">가게 문 열기도 전에 울리는 독촉 전화, 하루가 피 말립니다.</div>
-          <div class="caption-dots" id="beforeDots">
-            <button type="button" class="caption-dot active" data-idx="0" aria-label="1번 사례"></button>
-            <button type="button" class="caption-dot" data-idx="1" aria-label="2번 사례"></button>
-            <button type="button" class="caption-dot" data-idx="2" aria-label="3번 사례"></button>
-            <button type="button" class="caption-dot" data-idx="3" aria-label="4번 사례"></button>
-          </div>
-        </div>
+      <!-- 상황 설명·배지·탭 없이 잔상 효과로 빠르게 자동 전환되는 순수 비포 4매 -->
+      <div class="pure-auto-card" data-auto-carousel data-interval="1700">
+        <img class="pure-slide is-active" src="images/커피숍-이미지.webp" alt="급하게 달려오는 커피숍 사장님" />
+        <img class="pure-slide" src="images/식당-이미지.webp" alt="급하게 달려오는 식당 사장님" />
+        <img class="pure-slide" src="images/배달-이미지.webp" alt="급하게 달려오는 배달 사장님" />
+        <img class="pure-slide" src="images/꽃집-이미지.webp" alt="급하게 달려오는 꽃집 사장님" />
       </div>
 
       <div class="hero-note">
@@ -979,7 +882,7 @@
       </p>
 
       <div class="lawyer-card">
-        <img src="images/변호사-이미지.webp" alt="이룸 법률사무소 대표변호사 장혜승" />
+        <img src="images/변호사_이미지.jpg" alt="이룸 법률사무소 대표변호사 장혜승" />
         <div class="lawyer-badge-bar">
           <strong>여러분의 든든한 버팀목이 되겠습니다</strong>
           <span>이룸 법률사무소 대표변호사 장혜승 · 1533-0560</span>
@@ -1049,7 +952,7 @@
       </div>
     </section>
 
-    <!-- [5섹션] 희망의 완성(애프터 4인) & 넉넉한 여백의 상담 폼 -->
+    <!-- [5섹션] 희망의 완성(애프터 4인 순수 자동 전환) & 상담 폼 -->
     <section class="section section-dark" id="consult-form">
       <span class="kicker">다음 웃음의 주인공은 당신입니다</span>
       <h2>빛의 굴레를 벗고,<br /><span class="accent">다시 환하게 웃으세요</span></h2>
@@ -1058,31 +961,12 @@
         이룸이 끝까지 함께 응원하겠습니다.
       </p>
 
-      <!-- 과잉 배지 없이 탭/스와이프로 전환되는 애프터 4인 -->
-      <div class="case-tabs" id="afterTabs">
-        <button type="button" class="case-tab-btn active" data-idx="0">카페 사장님</button>
-        <button type="button" class="case-tab-btn" data-idx="1">식당 사장님</button>
-        <button type="button" class="case-tab-btn" data-idx="2">배달 사장님</button>
-        <button type="button" class="case-tab-btn" data-idx="3">꽃집 사장님</button>
-      </div>
-
-      <div class="showcase-card" id="afterShowcase">
-        <div class="showcase-stage">
-          <img class="showcase-slide active" src="images/커피숍-애프터.webp" alt="환호하며 웃는 커피숍 사장님" />
-          <img class="showcase-slide" src="images/식당-애프터.webp" alt="기뻐하며 웃는 식당 사장님" />
-          <img class="showcase-slide" src="images/배달-애프터.webp" alt="주먹을 쥐고 환호하는 배달 사장님" />
-          <img class="showcase-slide" src="images/꽃집-애프터.webp" alt="꽃다발을 안고 활짝 웃는 꽃집 사장님" />
-        </div>
-        <div class="showcase-caption hope-caption">
-          <span class="caption-role" id="afterRole">새로운 시작 · 카페 사장님</span>
-          <div class="caption-copy" id="afterCopy">독촉이 멈추고 다시 가게 문을 활짝 열었습니다. 다시 웃을 수 있습니다!</div>
-          <div class="caption-dots" id="afterDots">
-            <button type="button" class="caption-dot active" data-idx="0" aria-label="1번 후기"></button>
-            <button type="button" class="caption-dot" data-idx="1" aria-label="2번 후기"></button>
-            <button type="button" class="caption-dot" data-idx="2" aria-label="3번 후기"></button>
-            <button type="button" class="caption-dot" data-idx="3" aria-label="4번 후기"></button>
-          </div>
-        </div>
+      <!-- 상황 설명·배지·탭 없이 잔상 효과로 빠르게 자동 전환되는 순수 애프터 4매 -->
+      <div class="pure-auto-card" data-auto-carousel data-interval="1700">
+        <img class="pure-slide is-active" src="images/커피숍-애프터.webp" alt="환호하며 웃는 커피숍 사장님" />
+        <img class="pure-slide" src="images/식당-애프터.webp" alt="기뻐하며 웃는 식당 사장님" />
+        <img class="pure-slide" src="images/배달-애프터.webp" alt="주먹을 쥐고 환호하는 배달 사장님" />
+        <img class="pure-slide" src="images/꽃집-애프터.webp" alt="꽃다발을 안고 활짝 웃는 꽃집 사장님" />
       </div>
 
       <!-- 여유로운 여백과 2x2 칩을 적용한 상담 신청 폼 -->
@@ -1238,83 +1122,27 @@
       updateReadProgress();
     })();
 
-    // 3. 비포/애프터 쇼케이스 (강제 자동전환 없이 탭 + 좌우 스와이프 크로스페이드)
-    function initShowcase(config) {
-      const tabs = document.querySelectorAll(`#${config.tabsId} .case-tab-btn`);
-      const slides = document.querySelectorAll(`#${config.cardId} .showcase-slide`);
-      const dots = document.querySelectorAll(`#${config.dotsId} .caption-dot`);
-      const roleEl = document.getElementById(config.roleId);
-      const copyEl = document.getElementById(config.copyId);
-      const cardEl = document.getElementById(config.cardId);
-      let currentIdx = 0;
+    // 3. 순수 이미지 잔상 자동 전환 (설명 텍스트 없이 빠른 리듬으로 잔상을 남기며 전환)
+    document.querySelectorAll("[data-auto-carousel]").forEach((card) => {
+      const slides = Array.from(card.querySelectorAll(".pure-slide"));
+      if (slides.length <= 1) return;
 
-      function setSlide(idx) {
-        const total = config.items.length;
-        currentIdx = (idx + total) % total;
+      const intervalMs = Number(card.dataset.interval) || 1700;
+      let current = 0;
 
-        tabs.forEach((t, i) => t.classList.toggle("active", i === currentIdx));
-        slides.forEach((s, i) => s.classList.toggle("active", i === currentIdx));
-        dots.forEach((d, i) => d.classList.toggle("active", i === currentIdx));
+      setInterval(() => {
+        const prev = current;
+        current = (current + 1) % slides.length;
 
-        if (roleEl && copyEl) {
-          copyEl.style.opacity = "0";
-          setTimeout(() => {
-            roleEl.textContent = config.items[currentIdx].role;
-            copyEl.textContent = config.items[currentIdx].copy;
-            copyEl.style.opacity = "1";
-          }, 140);
-        }
-      }
-
-      tabs.forEach((btn) => {
-        btn.addEventListener("click", () => setSlide(Number(btn.dataset.idx)));
-      });
-      dots.forEach((dot) => {
-        dot.addEventListener("click", () => setSlide(Number(dot.dataset.idx)));
-      });
-
-      if (cardEl) {
-        let startX = 0;
-        cardEl.addEventListener("touchstart", (e) => {
-          if (e.touches && e.touches.length > 0) startX = e.touches[0].clientX;
-        }, { passive: true });
-
-        cardEl.addEventListener("touchend", (e) => {
-          if (!e.changedTouches || e.changedTouches.length === 0) return;
-          const diffX = e.changedTouches[0].clientX - startX;
-          if (Math.abs(diffX) > 42) {
-            setSlide(diffX < 0 ? currentIdx + 1 : currentIdx - 1);
+        slides.forEach((s, idx) => {
+          s.classList.remove("is-active", "is-ghost");
+          if (idx === prev) {
+            s.classList.add("is-ghost");
+          } else if (idx === current) {
+            s.classList.add("is-active");
           }
-        }, { passive: true });
-      }
-    }
-
-    initShowcase({
-      tabsId: "beforeTabs",
-      cardId: "beforeShowcase",
-      dotsId: "beforeDots",
-      roleId: "beforeRole",
-      copyId: "beforeCopy",
-      items: [
-        { role: "카페 자영업자", copy: "가게 문 열기도 전에 울리는 독촉 전화, 하루가 피 말립니다." },
-        { role: "식당 자영업자", copy: "매출은 줄고 이자만 불어나는 굴레, 혼자 버티기엔 한계였습니다." },
-        { role: "배달·플랫폼 종사자", copy: "쉬지 않고 달려도 줄지 않는 빚, 통장 압류가 가장 두려웠습니다." },
-        { role: "꽃집 자영업자", copy: "망설이는 사이 연체 이자만 쌓입니다. 지금 멈춰야 합니다." }
-      ]
-    });
-
-    initShowcase({
-      tabsId: "afterTabs",
-      cardId: "afterShowcase",
-      dotsId: "afterDots",
-      roleId: "afterRole",
-      copyId: "afterCopy",
-      items: [
-        { role: "새로운 시작 · 카페 사장님", copy: "독촉이 멈추고 다시 가게 문을 활짝 열었습니다. 다시 웃을 수 있습니다!" },
-        { role: "안도의 미소 · 식당 사장님", copy: "사장님, 이제 무거운 짐 내려놓고 다리 뻗고 웃으셔도 됩니다!" },
-        { role: "힘찬 재기 · 배달 사장님", copy: "빚의 굴레를 벗고, 이제는 가족을 위해 내일을 향해 달립니다!" },
-        { role: "일상의 회복 · 꽃집 사장님", copy: "다시 활짝 피어날 당신의 소중한 일상을 이룸이 진심으로 응원합니다!" }
-      ]
+        });
+      }, intervalMs);
     });
 
     // 4. 편지 직인 스탬프 & 폼 구간 진입 시 하단 고정 바 자동 숨김
