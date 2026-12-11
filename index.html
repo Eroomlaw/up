@@ -8,7 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="개인회생, 늦으면 손해입니다 | 이룸 법률사무소" />
   <meta property="og:description" content="당근 앱 부산지역 최다 댓글 · 수천 건 인가 노하우 · 부산회생법원 정문 앞 이룸 법률사무소 개인회생·파산센터(1533-0560)" />
-  <meta property="og:image" content="images/변호사_이미지.jpg" />
+  <meta property="og:image" content="images/변호사-이미지.jpg" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -252,7 +252,7 @@
       margin-top: 8px;
     }
 
-    /* 순수 이미지 자동 전환 쇼케이스 (설명·배지·탭 없이 잔상 효과로 빠르게 자동 전환) */
+    /* 순수 이미지 자동 전환 쇼케이스 */
     .pure-auto-card {
       position: relative;
       width: 100%;
@@ -298,6 +298,87 @@
       transform: scale(1) translateX(0);
       filter: blur(0);
       z-index: 3;
+    }
+
+    /* 1. 도입부 비포 4장 왼쪽 아래 고정 핵심 문구: 개인회생 늦으면 손해입니다. */
+    .corner-copy {
+      position: absolute;
+      left: 20px;
+      bottom: 22px;
+      z-index: 5;
+      pointer-events: none;
+      max-width: 76%;
+      text-align: left;
+    }
+
+    .corner-copy-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--orange);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.96);
+    }
+
+    .corner-copy-main {
+      font-size: clamp(25px, 6.8vw, 33px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+      color: #0b131e;
+      text-shadow:
+        0 2px 14px rgba(255, 255, 255, 0.98),
+        0 0 24px rgba(255, 255, 255, 0.95);
+    }
+
+    .corner-copy-main .accent {
+      color: var(--orange);
+    }
+
+    /* 2. 후반부 애프터 4장 왼쪽 아래 각 업종별 강렬한 한마디 */
+    .after-punchline {
+      position: absolute;
+      left: 20px;
+      bottom: 22px;
+      z-index: 5;
+      pointer-events: none;
+      max-width: 78%;
+      text-align: left;
+    }
+
+    .after-punch-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #ffb067;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-bottom: 7px;
+      box-shadow: 0 4px 12px rgba(8, 21, 32, 0.18);
+    }
+
+    .after-punch-text {
+      font-size: clamp(24px, 6.4vw, 31px);
+      font-weight: 900;
+      line-height: 1.24;
+      letter-spacing: -0.035em;
+      color: var(--navy);
+      text-shadow:
+        0 2px 14px rgba(255, 255, 255, 0.98),
+        0 0 24px rgba(255, 255, 255, 0.96);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .after-punch-text .accent {
+      color: var(--orange);
+    }
+
+    .after-punch-text.is-changing {
+      opacity: 0;
+      transform: translateY(8px);
     }
 
     /* 속도감 타이포그래피 배너 & 핵심 강조 카드 */
@@ -777,7 +858,7 @@
       </div>
     </header>
 
-    <!-- [1섹션] 공포(현실): 개인회생 늦으면 손해입니다 -->
+    <!-- [1섹션] 공포(현실): 도입부 4장 공통 고정 문구 "개인회생 늦으면 손해입니다." -->
     <section class="hero">
       <span class="kicker">오늘도 멈추지 않는 독촉과 추심</span>
       <h1>개인회생,<br /><span class="accent">늦으면 손해입니다.</span></h1>
@@ -786,12 +867,17 @@
         이미 시작된 빚의 굴레를 벗어나려면 누군가의 도움이 필요합니다.
       </p>
 
-      <!-- 상황 설명·배지·탭 없이 잔상 효과로 빠르게 자동 전환되는 순수 비포 4매 -->
+      <!-- 비포 4매 빠른 잔상 자동 전환 + 왼쪽 아래 공통 고정 문구 -->
       <div class="pure-auto-card" data-auto-carousel data-interval="1700">
         <img class="pure-slide is-active" src="images/커피숍-이미지.webp" alt="급하게 달려오는 커피숍 사장님" />
         <img class="pure-slide" src="images/식당-이미지.webp" alt="급하게 달려오는 식당 사장님" />
         <img class="pure-slide" src="images/배달-이미지.webp" alt="급하게 달려오는 배달 사장님" />
         <img class="pure-slide" src="images/꽃집-이미지.webp" alt="급하게 달려오는 꽃집 사장님" />
+
+        <div class="corner-copy">
+          <span class="corner-copy-kicker">이룸 법률사무소 · 개인회생·파산센터</span>
+          <div class="corner-copy-main">개인회생<br /><span class="accent">늦으면 손해입니다.</span></div>
+        </div>
       </div>
 
       <div class="hero-note">
@@ -802,7 +888,7 @@
       <a class="btn-primary" href="#consult-form">늦기 전에 내 상황 무료 점검하기 ↓</a>
     </section>
 
-    <!-- [2섹션] 자기상황 자각(인지) + 속도감 타이포그래피 (체크리스트 제거) -->
+    <!-- [2섹션] 자기상황 자각(인지) + 속도감 타이포그래피 -->
     <section class="section section-soft">
       <span class="kicker">지금 내 상황부터 마주하세요</span>
       <h2>장사하느라, 살아내느라<br />참 애쓰셨습니다.</h2>
@@ -829,7 +915,7 @@
       </p>
 
       <div class="lawyer-card">
-        <img src="images/변호사_이미지.jpg" alt="이룸 법률사무소 대표변호사 장혜승" />
+        <img src="images/변호사-이미지.jpg" alt="이룸 법률사무소 대표변호사 장혜승" />
         <div class="lawyer-badge-bar">
           <strong>여러분의 든든한 버팀목이 되겠습니다</strong>
           <span>이룸 법률사무소 대표변호사 장혜승 · 1533-0560</span>
@@ -899,7 +985,7 @@
       </div>
     </section>
 
-    <!-- [5섹션] 희망의 완성(애프터 4인 순수 자동 전환) & 상담 폼 -->
+    <!-- [5섹션] 희망의 완성: 업종별 4가지 강렬한 한마디 전환 & 상담 폼 -->
     <section class="section section-dark" id="consult-form">
       <span class="kicker">다음 웃음의 주인공은 당신입니다</span>
       <h2>빛의 굴레를 벗고,<br /><span class="accent">다시 환하게 웃으세요</span></h2>
@@ -908,12 +994,17 @@
         이룸이 끝까지 함께 응원하겠습니다.
       </p>
 
-      <!-- 상황 설명·배지·탭 없이 잔상 효과로 빠르게 자동 전환되는 순수 애프터 4매 -->
-      <div class="pure-auto-card" data-auto-carousel data-interval="1700">
+      <!-- 애프터 4매 전환에 맞춰 왼쪽 아래 강렬한 한마디가 함께 바뀌는 쇼케이스 -->
+      <div class="pure-auto-card" data-auto-carousel="after" data-interval="1900">
         <img class="pure-slide is-active" src="images/커피숍-애프터.webp" alt="환호하며 웃는 커피숍 사장님" />
         <img class="pure-slide" src="images/식당-애프터.webp" alt="기뻐하며 웃는 식당 사장님" />
         <img class="pure-slide" src="images/배달-애프터.webp" alt="주먹을 쥐고 환호하는 배달 사장님" />
         <img class="pure-slide" src="images/꽃집-애프터.webp" alt="꽃다발을 안고 활짝 웃는 꽃집 사장님" />
+
+        <div class="after-punchline">
+          <span class="after-punch-badge" id="afterPunchBadge">이룸의 실제 결과 · 커피숍</span>
+          <div class="after-punch-text" id="afterPunchText">커피숍은<br /><span class="accent">다시 웃을 수 있습니다.</span></div>
+        </div>
       </div>
 
       <!-- 여유로운 여백과 2x2 칩을 적용한 상담 신청 폼 -->
@@ -1068,11 +1159,34 @@
       updateReadProgress();
     })();
 
-    // 3. 순수 이미지 잔상 자동 전환 (설명 텍스트 없이 빠른 리듬으로 잔상을 남기며 전환)
+    // 3. 순수 이미지 잔상 자동 전환 + 애프터 4종 강렬한 한마디 동기화
+    const afterPunchlines = [
+      {
+        badge: "이룸의 실제 결과 · 커피숍",
+        html: '커피숍은<br /><span class="accent">다시 웃을 수 있습니다.</span>'
+      },
+      {
+        badge: "이룸의 실제 결과 · 식당",
+        html: '식당은<br /><span class="accent">다리 뻗고 잡니다.</span>'
+      },
+      {
+        badge: "이룸의 실제 결과 · 배달",
+        html: '배달은<br /><span class="accent">다시 달립니다.</span>'
+      },
+      {
+        badge: "이룸의 실제 결과 · 꽃집",
+        html: '꽃집은<br /><span class="accent">다시 활짝 핍니다.</span>'
+      }
+    ];
+
+    const afterBadgeEl = document.getElementById("afterPunchBadge");
+    const afterTextEl = document.getElementById("afterPunchText");
+
     document.querySelectorAll("[data-auto-carousel]").forEach((card) => {
       const slides = Array.from(card.querySelectorAll(".pure-slide"));
       if (slides.length <= 1) return;
 
+      const isAfter = card.dataset.autoCarousel === "after";
       const intervalMs = Number(card.dataset.interval) || 1700;
       let current = 0;
 
@@ -1088,6 +1202,16 @@
             s.classList.add("is-active");
           }
         });
+
+        if (isAfter && afterBadgeEl && afterTextEl) {
+          const item = afterPunchlines[current];
+          afterTextEl.classList.add("is-changing");
+          setTimeout(() => {
+            afterBadgeEl.textContent = item.badge;
+            afterTextEl.innerHTML = item.html;
+            afterTextEl.classList.remove("is-changing");
+          }, 180);
+        }
       }, intervalMs);
     });
 
