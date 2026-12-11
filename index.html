@@ -239,26 +239,6 @@
       padding: 34px 22px 44px;
     }
 
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 12px;
-      font-weight: 700;
-      color: #ffe0c2;
-    }
-
     /* 업종 자동 전환 탭 + 진행 바 */
     .story-tabs {
       display: grid;
@@ -452,7 +432,7 @@
       margin-top: 8px;
     }
 
-    /* 속도감 타이포그래피 배너 */
+    /* 속도감 타이포그래피 배너: 좌/우에서 휙 튀어나와 브레이크 급정지 */
     .speed-banner {
       border-radius: 18px;
       overflow: hidden;
@@ -462,13 +442,32 @@
       border: 1.5px solid #ffd5b5;
       box-shadow: 0 10px 26px rgba(15, 37, 55, 0.07);
       opacity: 0;
-      transform: translateX(28px);
-      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(115%) skewX(-12deg) scale(0.96);
     }
 
     .speed-banner.is-visible {
-      opacity: 1;
-      transform: translateX(0);
+      animation: speedSnapBrake 0.68s cubic-bezier(0.12, 0.96, 0.22, 1.0) forwards;
+    }
+
+    @keyframes speedSnapBrake {
+      0% {
+        opacity: 0;
+        transform: translateX(115%) skewX(-14deg) scale(0.96);
+      }
+      58% {
+        opacity: 1;
+        transform: translateX(-18px) skewX(6deg) scale(1.015);
+      }
+      78% {
+        transform: translateX(7px) skewX(-2deg) scale(0.996);
+      }
+      90% {
+        transform: translateX(-2px) skewX(0.5deg) scale(1.002);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) skewX(0deg) scale(1);
+      }
     }
 
     .speed-banner img {
@@ -586,37 +585,53 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .letter-sign-name {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 900;
       color: var(--navy);
     }
 
-    .stamp {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      border: 2.5px solid #c82828;
-      color: #c82828;
+    /* 스크롤 속도에 반응해 획이 그려지는 서명 영역 */
+    .signature-box {
+      width: 118px;
+      height: 58px;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 10.5px;
-      font-weight: 900;
-      line-height: 1.15;
-      transform: rotate(-10deg) scale(1.3);
-      opacity: 0;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
-      flex-shrink: 0;
+      border-bottom: 1.5px solid #c2a988;
+      padding-bottom: 2px;
     }
 
-    .stamp.stamped {
-      transform: rotate(-10deg) scale(1);
-      opacity: 0.92;
+    .signature-svg {
+      width: 112px;
+      height: 44px;
+      overflow: visible;
+    }
+
+    .sig-stroke {
+      fill: none;
+      stroke: #0f2537;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sig-stroke.accent-pen {
+      stroke: #c83214;
+      stroke-width: 2.2;
+    }
+
+    .sig-caption {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #8b7355;
+      letter-spacing: 0.02em;
+      margin-top: -2px;
     }
 
     /* 핵심 신뢰 지표 + 당위성 카드 + 수임료 분납·비대면 안내 */
@@ -1185,11 +1200,6 @@
 
     <!-- [1섹션] 공포(현실): 개인회생 늦으면 손해입니다 -->
     <section class="hero">
-      <div class="hero-badges">
-        <span class="hero-badge">✓ 수임료 분납 가능</span>
-        <span class="hero-badge">✓ 방문 없이 비대면 서류 진행</span>
-        <span class="hero-badge">✓ 100% 비밀 보장</span>
-      </div>
       <span class="kicker">오늘도 멈추지 않는 독촉과 추심</span>
       <h1>개인회생,<br /><span class="accent">늦으면 손해입니다.</span></h1>
       <p class="lead">
@@ -1230,9 +1240,9 @@
           </div>
         </article>
 
-        <article class="diagonal-card" data-typing="쉬지 않고 달려도 줄지 않는 빚, 통장 압류가 가장 두려웠습니다.">
+        <article class="diagonal-card" data-typing="쉬지 않고 달려도 줄지 않는 빚, 차량 압류가 가장 무서웠습니다.">
           <div class="card-photo-wrap">
-            <span class="card-status-pill">BEFORE · 통장·수입 압류 불안</span>
+            <span class="card-status-pill">BEFORE · 차량·수입 압류 불안</span>
             <span class="card-auto-badge">3 / 4 자동 전환</span>
             <img src="images/배달-이미지.webp" alt="급하게 달려오는 배달 사장님" />
           </div>
@@ -1256,7 +1266,7 @@
       </div>
 
       <div class="hero-note">
-        <p>버틴다고 해결되지 않습니다. 망설이는 하루 동안 연체 이자는 늘어나고, 통장 압류나 급여 가압류가 먼저 들어오면 선택할 수 있는 조건이 불리해집니다.</p>
+        <p>버틴다고 해결되지 않습니다. 망설이는 하루 동안 연체 이자는 늘어나고, 차량이나 통장·급여 압류가 먼저 들어오면 선택할 수 있는 조건이 불리해집니다.</p>
         <p><strong>여러분의 가까이 이룸이 있습니다.</strong> 지금 정확한 해법을 찾으세요.</p>
       </div>
 
@@ -1285,8 +1295,8 @@
           <span>매출 감소·고금리 이자·돌려막기로 원금이 줄지 않고 생활고가 깊어졌다.</span>
         </label>
         <label class="check-item">
-          <input type="checkbox" class="diag-check" value="통장·급여·보증금 압류 우려" />
-          <span>통장·급여·매장 보증금 압류가 걱정되지만 어디서부터 시작할지 막막하다.</span>
+          <input type="checkbox" class="diag-check" value="차량·통장·급여 압류 우려" />
+          <span>생계용 차량이나 통장·급여 압류가 걱정되지만 어디서부터 시작할지 막막하다.</span>
         </label>
         <label class="check-item">
           <input type="checkbox" class="diag-check" value="타지·공장형 사무실 불인가·기각 걱정" />
@@ -1330,12 +1340,18 @@
         <div class="letter-sign">
           <div>
             <div style="font-size: 12px; color: var(--muted);">다시 피어날 내일을 응원하며</div>
-            <div class="letter-sign-name">이룸 법률사무소 대표변호사 장혜승 드림</div>
+            <div class="letter-sign-name">이룸 법률사무소 장혜승 드림</div>
           </div>
-          <div class="stamp" id="lawyerStamp" aria-label="이룸 직인">
-            <span>이룸</span>
-            <span>법률사무소</span>
-            <span>확인</span>
+          <div class="signature-box" id="lawyerSignatureBox" aria-label="장혜승 대표변호사 스크롤 서명">
+            <svg class="signature-svg" viewBox="0 0 120 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- '장' 획 -->
+              <path class="sig-stroke sig-path" d="M12 11 H34 M23 6 V16 M13 22 C19 19 27 19 33 22 M23 22 C18 27 15 32 14 36 M23 24 C27 28 31 32 35 35" />
+              <!-- '혜' 획 -->
+              <path class="sig-stroke sig-path" d="M44 10 V22 M54 9 V22 M44 16 H54 M42 26 H57 M49 26 V38" />
+              <!-- '승' 획 + 흐르는 서명 꼬리 -->
+              <path class="sig-stroke accent-pen sig-path" d="M67 10 H85 M76 7 V15 M65 19 H87 M71 23 L68 33 M81 23 L84 33 M64 37 C76 34 94 28 113 33" />
+            </svg>
+            <span class="sig-caption">대표변호사 서명</span>
           </div>
         </div>
       </div>
@@ -1438,8 +1454,18 @@
         <div class="faq-list">
           <div class="faq-item open">
             <button type="button" class="faq-q">
-              <span><span class="q-mark">Q.</span>가족이나 직장·거래처에 절대 비밀이 보장되나요?</span>
+              <span><span class="q-mark">Q.</span>차량압류가 진행되면 배달일을 못할 수도 있어요. 어떻게 되나요?</span>
               <span>−</span>
+            </button>
+            <div class="faq-a">
+              배달·플랫폼 업무처럼 소득을 만들기 위해 필수생계 수단으로 어쩔 수 없이 사용해야 하는 차량이라면, 초기 상담 단계부터 차량 보유·사용 필요성과 생계 연계성을 꼼꼼히 확인합니다. 서류 접수와 소명 자료 준비를 세심하게 챙겨 생계 유지에 지장이 없도록 현실적인 대응 방안을 함께 안내해 드립니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span><span class="q-mark">Q.</span>가족이나 직장·거래처에 절대 비밀이 보장되나요?</span>
+              <span>+</span>
             </button>
             <div class="faq-a">
               네, 상담 단계부터 사건 진행까지 신청인 본인 외 가족·직장·거래처에 별도로 통보되지 않습니다. 통화가 조심스러우시면 카카오톡 메시지로 먼저 조용히 안내받으실 수 있습니다.
@@ -1458,17 +1484,7 @@
 
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span><span class="q-mark">Q.</span>가게를 비울 수 없는데 방문 없이 비대면으로 진행할 수 있나요?</span>
-              <span>+</span>
-            </button>
-            <div class="faq-a">
-              네, 초기 상담과 서류 발급·전달 과정 대부분을 전화와 카카오톡을 통해 비대면으로 안내해 드립니다. 꼭 필요한 경우에만 일정을 조율하므로 생업에 지장을 최소화할 수 있습니다.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span><span class="q-mark">Q.</span>이미 독촉이 심하거나 통장 압류가 걱정되는데 지금 신청해도 되나요?</span>
+              <span><span class="q-mark">Q.</span>이미 독촉이 심하거나 통장·차량 압류가 걱정되는데 지금 신청해도 되나요?</span>
               <span>+</span>
             </button>
             <div class="faq-a">
@@ -1703,7 +1719,7 @@
       updateReadProgress();
     })();
 
-    // 3. 타이핑 효과 + 자동 슬라이드 순환 스토리 + 배너/도장 애니메이션
+    // 3. 타이핑 효과 + 자동 슬라이드 순환 스토리 + 속도감 급정지 배너
     function startTyping(targetEl, fullText) {
       if (!targetEl) return;
       if (targetEl._typingTimer) {
@@ -1816,43 +1832,95 @@
     setupAutoStoryCarousel("after", "afterViewport", 4600);
 
     const speedBanner = document.getElementById("speedBanner");
-    const stampEl = document.getElementById("lawyerStamp");
-    const letterSection = document.getElementById("letter-section");
-
-    if ("IntersectionObserver" in window) {
-      if (speedBanner) {
-        const bannerObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                speedBanner.classList.add("is-visible");
-                bannerObserver.unobserve(speedBanner);
-              }
-            });
-          },
-          { threshold: 0.3 }
-        );
-        bannerObserver.observe(speedBanner);
-      }
-
-      if (stampEl && letterSection) {
-        const stampObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                stampEl.classList.add("stamped");
-                stampObserver.unobserve(letterSection);
-              }
-            });
-          },
-          { threshold: 0.35 }
-        );
-        stampObserver.observe(letterSection);
-      }
-    } else {
-      if (speedBanner) speedBanner.classList.add("is-visible");
-      if (stampEl) stampEl.classList.add("stamped");
+    if ("IntersectionObserver" in window && speedBanner) {
+      const bannerObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              speedBanner.classList.add("is-visible");
+              bannerObserver.unobserve(speedBanner);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      bannerObserver.observe(speedBanner);
+    } else if (speedBanner) {
+      speedBanner.classList.add("is-visible");
     }
+
+    // 스크롤 속도와 위치에 반응하여 서명 획을 완성시키는 컨트롤러
+    (function initScrollSignature() {
+      const box = document.getElementById("lawyerSignatureBox");
+      const paths = Array.from(document.querySelectorAll("#lawyerSignatureBox .sig-path"));
+      if (!box || paths.length === 0) return;
+
+      const lengths = paths.map((p) => {
+        const len = typeof p.getTotalLength === "function" ? p.getTotalLength() : 90;
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+        return len;
+      });
+
+      let currentProgress = 0;
+      let targetProgress = 0;
+      let lastScrollY = window.scrollY || 0;
+      let scrollVelocityBoost = 0;
+      let rafId = null;
+
+      function measureTargetProgress() {
+        const rect = box.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        // 박스가 화면 아래쪽(88%)에서 올라와 중앙 부근(42%)에 도달할 때까지 0 -> 1 진행
+        const raw = (vh * 0.88 - rect.top) / (vh * 0.46);
+        targetProgress = Math.max(0, Math.min(1, raw));
+      }
+
+      function applyProgress(p) {
+        const clamped = Math.max(0, Math.min(1, p));
+        const totalSegments = paths.length;
+        paths.forEach((path, idx) => {
+          const segStart = idx / totalSegments;
+          const segEnd = (idx + 1) / totalSegments;
+          const localP = Math.max(0, Math.min(1, (clamped - segStart) / (segEnd - segStart)));
+          path.style.strokeDashoffset = (lengths[idx] * (1 - localP)).toFixed(2);
+        });
+      }
+
+      function tick() {
+        measureTargetProgress();
+        // 스크롤 속도가 빠를수록 반응 계수 상승
+        const responseRate = Math.min(0.45, 0.14 + scrollVelocityBoost * 0.012);
+        currentProgress += (targetProgress - currentProgress) * responseRate;
+        scrollVelocityBoost *= 0.85;
+
+        if (Math.abs(targetProgress - currentProgress) < 0.002) {
+          currentProgress = targetProgress;
+        }
+        applyProgress(currentProgress);
+
+        if (Math.abs(targetProgress - currentProgress) > 0.001 || scrollVelocityBoost > 0.05) {
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function onScroll() {
+        const nowY = window.scrollY || 0;
+        const speed = Math.abs(nowY - lastScrollY);
+        lastScrollY = nowY;
+        scrollVelocityBoost = Math.min(24, scrollVelocityBoost + speed * 0.35);
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      measureTargetProgress();
+      applyProgress(targetProgress);
+    })();
 
     // 4. 상담~인가 4단계 스크롤 연동 형광 점등 + 상위 줌인 포커스
     (function initProcessScrollHighlight() {
