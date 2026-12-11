@@ -611,6 +611,100 @@
       margin-bottom: 4px;
     }
 
+
+    /* 당근 실제 후기 5장 순수 캐러셀 (불필요한 설명 없이 사진만 전환) */
+    .carrot-carousel-wrap {
+      margin-top: 16px;
+      background: #ffffff;
+      border: 1.5px solid #fed7aa;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(15, 37, 55, 0.05);
+      transition: background-color 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease;
+    }
+
+    .carrot-carousel-wrap.is-lit {
+      background: #fff7ed;
+      border-color: #fdba74;
+      box-shadow: 0 10px 24px rgba(255, 107, 0, 0.14);
+    }
+
+    .carrot-carousel-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #0f172a;
+      touch-action: pan-y;
+    }
+
+    .carrot-carousel-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .carrot-slide {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+
+    .carrot-slide img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .carrot-carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 0 4px;
+    }
+
+    .carrot-nav-btn {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .carrot-nav-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .carrot-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .carrot-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .carrot-dot.active {
+      width: 20px;
+      background: var(--orange);
+    }
+
     .office-pin-box span {
       font-size: 13.5px;
       font-weight: 700;
@@ -1015,9 +1109,9 @@
 
       <div class="merit-list">
         <article class="merit-card scroll-orange-card">
-          <h3>명지국제신도시 · 부산 최고의 지역 밀착형 사무실</h3>
+          <h3>명실상부 부산 최고의 지역 밀착형 사무실</h3>
           <p>
-            부산회생법원 정문 앞과 명지국제신도시 등 부산 현장의 사정과 실무 흐름을 누구보다 잘 아는 가까운 사무실입니다. 얼굴 한 번 보기 어려운 타지장·공장형 대응이 아니라, 내 상황을 정확히 이해하는 밀착 조력으로 빈틈없이 준비합니다.
+            부산회생법원 정문 앞 등 부산 현장의 사정과 실무 흐름을 누구보다 잘 아는 가까운 사무실입니다. 얼굴 한 번 보기 어려운 타지장·공장형 대응이 아니라, 내 상황을 정확히 이해하는 밀착 조력으로 빈틈없이 준비합니다.
           </p>
         </article>
 
@@ -1036,16 +1130,27 @@
         </article>
       </div>
 
-      <div class="carrot-review-box scroll-orange-card">
-        <span class="carrot-badge">당근 실제 후기 소개</span>
-        <h3>부산 지역 이웃들이 남긴 실제 상담·진행 후기</h3>
-        <p class="carrot-quote">
-          “독촉 전화와 빚 압박에 밤잠을 설쳤는데, 부산회생법원 앞 이룸에서 제 사정부터 차근차근 짚어주고 진행 방향을 확실히 잡아주셔서 마음이 한결 놓였습니다.”
-        </p>
-        <p class="carrot-quote">
-          “다른 곳은 막연하게만 얘기했는데, 여긴 실제 사례와 법원 실무 기준으로 현실적인 답을 주셔서 믿고 맡길 수 있었습니다.”
-        </p>
-        <div class="carrot-meta">당근 부산 지역 커뮤니티 실제 후기 요약 · 개인별 조건에 따라 결과는 다를 수 있습니다.</div>
+      <div class="carrot-carousel-wrap scroll-orange-card" id="carrotCarousel">
+        <div class="carrot-carousel-viewport" id="carrotViewport">
+          <div class="carrot-carousel-track" id="carrotTrack">
+            <div class="carrot-slide"><img src="images/당근후기1.jpg" alt="당근후기1" /></div>
+            <div class="carrot-slide"><img src="images/당근후기2.jpg" alt="당근후기2" /></div>
+            <div class="carrot-slide"><img src="images/당근후기3.jpg" alt="당근후기3" /></div>
+            <div class="carrot-slide"><img src="images/당근후기4.jpg" alt="당근후기4" /></div>
+            <div class="carrot-slide"><img src="images/당근후기5.jpg" alt="당근후기5" /></div>
+          </div>
+        </div>
+        <div class="carrot-carousel-controls">
+          <button type="button" class="carrot-nav-btn" id="carrotPrevBtn" aria-label="이전 후기">‹ 이전</button>
+          <div class="carrot-dots" id="carrotDots">
+            <button type="button" class="carrot-dot active" data-idx="0" aria-label="1번 후기"></button>
+            <button type="button" class="carrot-dot" data-idx="1" aria-label="2번 후기"></button>
+            <button type="button" class="carrot-dot" data-idx="2" aria-label="3번 후기"></button>
+            <button type="button" class="carrot-dot" data-idx="3" aria-label="4번 후기"></button>
+            <button type="button" class="carrot-dot" data-idx="4" aria-label="5번 후기"></button>
+          </div>
+          <button type="button" class="carrot-nav-btn" id="carrotNextBtn" aria-label="다음 후기">다음 ›</button>
+        </div>
       </div>
 
       <div class="office-pin-box">
@@ -1299,6 +1404,42 @@
     } else {
       orangeCards.forEach((el) => el.classList.add("is-lit"));
     }
+
+
+    // 3-3. 당근 실제 후기 5장 캐러셀 제어
+    (function initCarrotCarousel() {
+      const track = document.getElementById("carrotTrack");
+      const viewport = document.getElementById("carrotViewport");
+      const prevBtn = document.getElementById("carrotPrevBtn");
+      const nextBtn = document.getElementById("carrotNextBtn");
+      const dots = Array.from(document.querySelectorAll("#carrotDots .carrot-dot"));
+      if (!track || dots.length === 0) return;
+
+      let idx = 0;
+      const total = dots.length;
+
+      function goTo(targetIdx) {
+        idx = (targetIdx + total) % total;
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      }
+
+      if (prevBtn) prevBtn.addEventListener("click", () => goTo(idx - 1));
+      if (nextBtn) nextBtn.addEventListener("click", () => goTo(idx + 1));
+      dots.forEach((d) => d.addEventListener("click", () => goTo(Number(d.dataset.idx))));
+
+      if (viewport) {
+        let startX = 0;
+        viewport.addEventListener("touchstart", (e) => {
+          if (e.touches && e.touches.length > 0) startX = e.touches[0].clientX;
+        }, { passive: true });
+        viewport.addEventListener("touchend", (e) => {
+          if (!e.changedTouches || e.changedTouches.length === 0) return;
+          const diffX = e.changedTouches[0].clientX - startX;
+          if (Math.abs(diffX) > 36) goTo(diffX < 0 ? idx + 1 : idx - 1);
+        }, { passive: true });
+      }
+    })();
 
     // 4. 편지 직인 스탬프 & 폼 구간 진입 시 하단 고정 바 자동 숨김
     const stampEl = document.getElementById("lawyerStamp");
