@@ -239,7 +239,7 @@
       padding: 34px 22px 44px;
     }
 
-    /* 업종 자동 전환 탭 + 진행 바 */
+    /* 업종 자동 전환 탭 + 진행 바 (1/3 더 빨라진 3.1s 주기) */
     .story-tabs {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -259,7 +259,7 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
       white-space: nowrap;
     }
 
@@ -280,7 +280,7 @@
     }
 
     .story-tab-btn.active .tab-timer-bar {
-      animation: tabAutoProgress 4.6s linear forwards;
+      animation: tabAutoProgress 3.1s linear forwards;
     }
 
     @keyframes tabAutoProgress {
@@ -303,8 +303,8 @@
       border: 1px solid rgba(15, 37, 55, 0.18);
       box-shadow: 0 18px 38px rgba(8, 21, 32, 0.28);
       opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .diagonal-card.is-active {
@@ -329,7 +329,7 @@
       height: 430px;
       object-fit: cover;
       object-position: center 14%;
-      transition: transform 4.5s ease-out;
+      transition: transform 3.0s ease-out;
     }
 
     .diagonal-card.is-visible img {
@@ -433,40 +433,49 @@
     }
 
     /* 속도감 타이포그래피 배너: 좌/우에서 휙 튀어나와 브레이크 급정지 */
+    .speed-banner-wrap {
+      position: relative;
+      margin: 20px 0 22px;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
     .speed-banner {
       border-radius: 18px;
       overflow: hidden;
-      margin: 20px 0 22px;
       background: #ffffff;
       padding: 12px;
       border: 1.5px solid #ffd5b5;
       box-shadow: 0 10px 26px rgba(15, 37, 55, 0.07);
       opacity: 0;
-      transform: translateX(115%) skewX(-12deg) scale(0.96);
+      transform: translate3d(120%, 0, 0) skewX(-14deg);
+      will-change: transform, opacity;
     }
 
     .speed-banner.is-visible {
-      animation: speedSnapBrake 0.68s cubic-bezier(0.12, 0.96, 0.22, 1.0) forwards;
+      animation: speedSnapBrake 0.62s cubic-bezier(0.08, 0.95, 0.2, 1.0) forwards;
     }
 
     @keyframes speedSnapBrake {
       0% {
         opacity: 0;
-        transform: translateX(115%) skewX(-14deg) scale(0.96);
+        transform: translate3d(120%, 0, 0) skewX(-14deg);
       }
-      58% {
+      55% {
         opacity: 1;
-        transform: translateX(-18px) skewX(6deg) scale(1.015);
+        transform: translate3d(-16px, 0, 0) skewX(6deg);
       }
-      78% {
-        transform: translateX(7px) skewX(-2deg) scale(0.996);
+      76% {
+        opacity: 1;
+        transform: translate3d(6px, 0, 0) skewX(-2deg);
       }
-      90% {
-        transform: translateX(-2px) skewX(0.5deg) scale(1.002);
+      89% {
+        opacity: 1;
+        transform: translate3d(-2px, 0, 0) skewX(0.5deg);
       }
       100% {
         opacity: 1;
-        transform: translateX(0) skewX(0deg) scale(1);
+        transform: translate3d(0, 0, 0) skewX(0deg);
       }
     }
 
@@ -585,7 +594,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .letter-sign-name {
@@ -594,44 +603,32 @@
       color: var(--navy);
     }
 
-    /* 스크롤 속도에 반응해 획이 그려지는 서명 영역 */
-    .signature-box {
-      width: 118px;
-      height: 58px;
+    /* 깔끔한 서명 전용 프레임 (스크롤에 따라 선명히 나타나는 서명 이미지/획) */
+    .signature-frame {
+      width: 126px;
+      height: 54px;
       flex-shrink: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-bottom: 1.5px solid #c2a988;
-      padding-bottom: 2px;
+      border-bottom: 1.5px solid #b9a182;
+      background: #fffdf9;
+      border-radius: 8px 8px 0 0;
+      padding: 4px 8px;
     }
 
     .signature-svg {
-      width: 112px;
-      height: 44px;
-      overflow: visible;
+      width: 108px;
+      height: 40px;
+      display: block;
     }
 
-    .sig-stroke {
+    .sig-line {
       fill: none;
-      stroke: #0f2537;
-      stroke-width: 2.6;
+      stroke: #13293d;
+      stroke-width: 2.3;
       stroke-linecap: round;
       stroke-linejoin: round;
-    }
-
-    .sig-stroke.accent-pen {
-      stroke: #c83214;
-      stroke-width: 2.2;
-    }
-
-    .sig-caption {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #8b7355;
-      letter-spacing: 0.02em;
-      margin-top: -2px;
     }
 
     /* 핵심 신뢰 지표 + 당위성 카드 + 수임료 분납·비대면 안내 */
@@ -697,6 +694,152 @@
       color: var(--muted);
     }
 
+    /* 당근 실제 후기 쇼케이스 박스 */
+    .review-showcase {
+      margin-top: 22px;
+      background: linear-gradient(180deg, #101822 0%, #0b1118 100%);
+      border: 1.5px solid rgba(255, 138, 43, 0.32);
+      border-radius: 18px;
+      padding: 22px 16px 20px;
+      color: #ffffff;
+      box-shadow: 0 16px 34px rgba(8, 21, 32, 0.16);
+    }
+
+    .review-top-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .review-showcase h3 {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .review-tag-pill {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 107, 0, 0.2);
+      border: 1px solid rgba(255, 157, 82, 0.5);
+      color: #ffb074;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .review-showcase .process-sub {
+      color: #a8b7c7;
+      margin-bottom: 14px;
+    }
+
+    .review-chip-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .review-chip-btn {
+      padding: 9px 2px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .review-chip-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(255, 107, 0, 0.35);
+    }
+
+    .review-slide-card {
+      display: none;
+      background: #161b22;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .review-slide-card.is-active {
+      display: block;
+    }
+
+    .review-quote-banner {
+      padding: 13px 15px;
+      background: rgba(255, 107, 0, 0.13);
+      border-bottom: 1px solid rgba(255, 157, 82, 0.25);
+    }
+
+    .review-quote-banner .rq-meta {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ff9d52;
+      margin-bottom: 3px;
+    }
+
+    .review-quote-banner .rq-text {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+    }
+
+    .review-img-frame {
+      padding: 10px;
+      background: #12161c;
+    }
+
+    .review-img-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .review-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .review-nav-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .review-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .review-counter {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffd1a8;
+      white-space: nowrap;
+    }
+
     /* 4단계 진행 절차 (스크롤 연동 형광 점등 + 상위 포지셔닝 줌인) */
     .process-box {
       margin-top: 22px;
@@ -741,7 +884,6 @@
       position: relative;
     }
 
-    /* 기본 어두운 대기 상태 -> 스크롤 포커스 시 형광 점등 + 상위 레이어 줌인 */
     .process-stage .step-row {
       position: relative;
       z-index: 1;
@@ -789,7 +931,6 @@
       transition: color 0.35s ease;
     }
 
-    /* 이미 지나온 단계는 은은하게 켜진 상태 유지 */
     .process-stage .step-row.is-passed {
       opacity: 0.85;
       transform: scale(0.99);
@@ -810,7 +951,6 @@
       color: #cbd5e1;
     }
 
-    /* 현재 스크롤 구간에 걸린 단계: 형광 오렌지-골드 발광 + z-index 상위 줌인 */
     .process-stage .step-row.is-lit {
       z-index: 10;
       opacity: 1;
@@ -1281,8 +1421,10 @@
         가족을 지키려 애쓴 시간은 잘못이 아닙니다. 다만 접수 시기와 방향을 잘못 잡으면 불인가·기각으로 더 큰 시간을 잃게 됩니다.
       </p>
 
-      <div class="speed-banner" id="speedBanner">
-        <img src="images/타이그래피_2.webp" alt="빠를수록 좋습니다" />
+      <div class="speed-banner-wrap">
+        <div class="speed-banner" id="speedBanner">
+          <img src="images/타이그래피_2.webp" alt="빠를수록 좋습니다" />
+        </div>
       </div>
 
       <div class="checklist">
@@ -1342,22 +1484,17 @@
             <div style="font-size: 12px; color: var(--muted);">다시 피어날 내일을 응원하며</div>
             <div class="letter-sign-name">이룸 법률사무소 장혜승 드림</div>
           </div>
-          <div class="signature-box" id="lawyerSignatureBox" aria-label="장혜승 대표변호사 스크롤 서명">
-            <svg class="signature-svg" viewBox="0 0 120 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- '장' 획 -->
-              <path class="sig-stroke sig-path" d="M12 11 H34 M23 6 V16 M13 22 C19 19 27 19 33 22 M23 22 C18 27 15 32 14 36 M23 24 C27 28 31 32 35 35" />
-              <!-- '혜' 획 -->
-              <path class="sig-stroke sig-path" d="M44 10 V22 M54 9 V22 M44 16 H54 M42 26 H57 M49 26 V38" />
-              <!-- '승' 획 + 흐르는 서명 꼬리 -->
-              <path class="sig-stroke accent-pen sig-path" d="M67 10 H85 M76 7 V15 M65 19 H87 M71 23 L68 33 M81 23 L84 33 M64 37 C76 34 94 28 113 33" />
+          <div class="signature-frame" id="lawyerSignatureBox" aria-label="서명">
+            <svg class="signature-svg" viewBox="0 0 112 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="sig-line sig-stroke-item" d="M10 27 C17 14 23 10 25 26 C26 32 32 16 39 19 C43 21 43 30 50 24 C56 19 63 29 72 22 C80 16 88 26 102 21" />
+              <path class="sig-line sig-stroke-item" d="M22 33 C44 31 72 29 98 31" />
             </svg>
-            <span class="sig-caption">대표변호사 서명</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- [4섹션] 솔루션 제공 & 이룸에 맡겨야 하는 당위성 + 4단계 절차 + FAQ -->
+    <!-- [4섹션] 솔루션 제공 & 이룸에 맡겨야 하는 당위성 + 당근 실제 후기 5종 + 4단계 절차 + FAQ -->
     <section class="section section-soft">
       <span class="kicker">한방에 해결하는 검증된 선택</span>
       <h2>여러분의 가까이 이룸이 있다.<br />부산 최고의 노하우로 끝냅니다</h2>
@@ -1409,6 +1546,79 @@
             당장 목돈 마련이 어려운 분들을 위한 <strong>수임료 분납</strong>을 지원하며, 영업 중인 자영업자나 직장인도 가게·회사를 비우지 않도록 <strong>전화·카카오톡·모바일을 통한 비대면 서류 안내 및 접수</strong>가 가능합니다.
           </p>
         </article>
+      </div>
+
+      <!-- 당근 실제 동네 주민 후기 5종 카드 뷰어 (내용 흐름순 1~5 정리) -->
+      <div class="review-showcase" id="carrotReviewBox">
+        <div class="review-top-head">
+          <h3>당근 앱 실제 동네 주민 후기</h3>
+          <span class="review-tag-pill">실제 후기 5건</span>
+        </div>
+        <p class="process-sub">고민의 시작부터 상담·개시 결정까지 이어진 실제 동네 후기 흐름입니다.</p>
+
+        <div class="review-chip-bar" id="reviewChipBar">
+          <button type="button" class="review-chip-btn active" data-ridx="0">1. 매출감소·소개</button>
+          <button type="button" class="review-chip-btn" data-ridx="1">2. 프리랜서·상담</button>
+          <button type="button" class="review-chip-btn" data-ridx="2">3. 5년고생·결정</button>
+          <button type="button" class="review-chip-btn" data-ridx="3">4. 빚탕감·재기</button>
+          <button type="button" class="review-chip-btn" data-ridx="4">5. 회생개시·친절</button>
+        </div>
+
+        <article class="review-slide-card is-active" data-ridx="0">
+          <div class="review-quote-banner">
+            <div class="rq-meta">★ 5.0 동네 주민 · 2024.12.24 · 고민·소개 단계</div>
+            <div class="rq-text">"매출이 줄어 걱정만 하다 지인 소개로 속 시원히 해결 시작"</div>
+          </div>
+          <div class="review-img-frame">
+            <img src="images/당근후기2.jpg" alt="당근 앱 이룸법률사무소 후기 - 지인 소개 및 속 시원한 상담" />
+          </div>
+        </article>
+
+        <article class="review-slide-card" data-ridx="1">
+          <div class="review-quote-banner">
+            <div class="rq-meta">★ 5.0 동네 주민 · 2024.12.23 · 상담·신뢰 단계</div>
+            <div class="rq-text">"프리랜서 연체 위축 속에서도 명확한 설명으로 믿고 진행"</div>
+          </div>
+          <div class="review-img-frame">
+            <img src="images/당근후기5.jpg" alt="당근 앱 이룸법률사무소 후기 - 프리랜서 연체 상황 명확한 설명" />
+          </div>
+        </article>
+
+        <article class="review-slide-card" data-ridx="2">
+          <div class="review-quote-banner">
+            <div class="rq-meta">★ 5.0 동네 주민 · 2025.03.28 · 결단·용기 단계</div>
+            <div class="rq-text">"5년 이상 빚고생 후 만남, 더 빨리 결정하지 않은 게 후회됩니다"</div>
+          </div>
+          <div class="review-img-frame">
+            <img src="images/당근후기3.jpg" alt="당근 앱 이룸법률사무소 후기 - 5년 빚고생 후 빠른 결정 추천" />
+          </div>
+        </article>
+
+        <article class="review-slide-card" data-ridx="3">
+          <div class="review-quote-banner">
+            <div class="rq-meta">★ 5.0 동네 주민 · 2025.05.29 · 진행·재기 단계</div>
+            <div class="rq-text">"빚탕감할 수 있는 기회를 만들어 주셔서 정말 감사합니다"</div>
+          </div>
+          <div class="review-img-frame">
+            <img src="images/당근후기1.jpg" alt="당근 앱 이룸법률사무소 후기 - 빚탕감 기회 감사" />
+          </div>
+        </article>
+
+        <article class="review-slide-card" data-ridx="4">
+          <div class="review-quote-banner">
+            <div class="rq-meta">★ 4.5 동네 주민 · 2025.09.04 · 개시 결정 단계</div>
+            <div class="rq-text">"친절하고 적극적인 진행 덕분에 무사히 회생개시 결정"</div>
+          </div>
+          <div class="review-img-frame">
+            <img src="images/당근후기4.jpg" alt="당근 앱 이룸법률사무소 후기 - 무사히 회생개시 결정" />
+          </div>
+        </article>
+
+        <div class="review-nav-row">
+          <button type="button" class="review-nav-btn" id="prevReviewBtn">← 이전 후기</button>
+          <span class="review-counter" id="reviewCounterText">1 / 5</span>
+          <button type="button" class="review-nav-btn" id="nextReviewBtn">다음 후기 →</button>
+        </div>
       </div>
 
       <!-- 4단계 진행 절차 (스크롤 연동 형광 점등 + 상위 줌인 효과) -->
@@ -1719,7 +1929,7 @@
       updateReadProgress();
     })();
 
-    // 3. 타이핑 효과 + 자동 슬라이드 순환 스토리 + 속도감 급정지 배너
+    // 3. 타이핑 효과 + 자동 슬라이드 순환 스토리 (기존 4600ms -> 1/3 단축된 3100ms)
     function startTyping(targetEl, fullText) {
       if (!targetEl) return;
       if (targetEl._typingTimer) {
@@ -1735,9 +1945,9 @@
         if (idx >= fullText.length) {
           clearInterval(targetEl._typingTimer);
           targetEl._typingTimer = null;
-          setTimeout(() => targetEl.classList.remove("typing-cursor"), 900);
+          setTimeout(() => targetEl.classList.remove("typing-cursor"), 700);
         }
-      }, 28);
+      }, 22);
     }
 
     function activateStoryCard(card) {
@@ -1747,7 +1957,7 @@
       card.classList.add("is-visible");
       const text = card.getAttribute("data-typing") || "";
       const target = card.querySelector(".typing-target");
-      setTimeout(() => startTyping(target, text), 140);
+      setTimeout(() => startTyping(target, text), 100);
     }
 
     function setupAutoStoryCarousel(groupName, viewportId, intervalMs) {
@@ -1818,7 +2028,7 @@
               }
             });
           },
-          { threshold: 0.25 }
+          { threshold: 0.2 }
         );
         obs.observe(viewport);
       } else {
@@ -1828,98 +2038,88 @@
       }
     }
 
-    setupAutoStoryCarousel("before", "beforeViewport", 4600);
-    setupAutoStoryCarousel("after", "afterViewport", 4600);
+    setupAutoStoryCarousel("before", "beforeViewport", 3100);
+    setupAutoStoryCarousel("after", "afterViewport", 3100);
 
-    const speedBanner = document.getElementById("speedBanner");
-    if ("IntersectionObserver" in window && speedBanner) {
-      const bannerObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              speedBanner.classList.add("is-visible");
-              bannerObserver.unobserve(speedBanner);
-            }
-          });
-        },
-        { threshold: 0.2 }
-      );
-      bannerObserver.observe(speedBanner);
-    } else if (speedBanner) {
-      speedBanner.classList.add("is-visible");
-    }
+    // '빠를수록 좋습니다' 배너 스크롤 진입 + 스크롤 이벤트 보조 트리거
+    (function initSpeedBanner() {
+      const banner = document.getElementById("speedBanner");
+      if (!banner) return;
+      let triggered = false;
 
-    // 스크롤 속도와 위치에 반응하여 서명 획을 완성시키는 컨트롤러
-    (function initScrollSignature() {
+      function triggerBanner() {
+        if (triggered) return;
+        const rect = banner.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        if (rect.top < vh * 0.92 && rect.bottom > 0) {
+          triggered = true;
+          banner.classList.remove("is-visible");
+          void banner.offsetWidth;
+          banner.classList.add("is-visible");
+        }
+      }
+
+      window.addEventListener("scroll", triggerBanner, { passive: true });
+      window.addEventListener("resize", triggerBanner, { passive: true });
+      triggerBanner();
+    })();
+
+    // 깔끔한 서명 전용 프레임 (스크롤에 따라 획이 완성되는 컨트롤러)
+    (function initCleanSignature() {
       const box = document.getElementById("lawyerSignatureBox");
-      const paths = Array.from(document.querySelectorAll("#lawyerSignatureBox .sig-path"));
-      if (!box || paths.length === 0) return;
+      const strokes = Array.from(document.querySelectorAll("#lawyerSignatureBox .sig-stroke-item"));
+      if (!box || strokes.length === 0) return;
 
-      const lengths = paths.map((p) => {
-        const len = typeof p.getTotalLength === "function" ? p.getTotalLength() : 90;
-        p.style.strokeDasharray = len;
-        p.style.strokeDashoffset = len;
+      const lengths = strokes.map((el) => {
+        const len = typeof el.getTotalLength === "function" ? el.getTotalLength() : 120;
+        el.style.strokeDasharray = len;
+        el.style.strokeDashoffset = len;
         return len;
       });
 
-      let currentProgress = 0;
-      let targetProgress = 0;
-      let lastScrollY = window.scrollY || 0;
-      let scrollVelocityBoost = 0;
-      let rafId = null;
-
-      function measureTargetProgress() {
+      function renderSignature() {
         const rect = box.getBoundingClientRect();
         const vh = window.innerHeight || 800;
-        // 박스가 화면 아래쪽(88%)에서 올라와 중앙 부근(42%)에 도달할 때까지 0 -> 1 진행
-        const raw = (vh * 0.88 - rect.top) / (vh * 0.46);
-        targetProgress = Math.max(0, Math.min(1, raw));
-      }
+        const progress = Math.max(0, Math.min(1, (vh * 0.88 - rect.top) / (vh * 0.42)));
 
-      function applyProgress(p) {
-        const clamped = Math.max(0, Math.min(1, p));
-        const totalSegments = paths.length;
-        paths.forEach((path, idx) => {
-          const segStart = idx / totalSegments;
-          const segEnd = (idx + 1) / totalSegments;
-          const localP = Math.max(0, Math.min(1, (clamped - segStart) / (segEnd - segStart)));
-          path.style.strokeDashoffset = (lengths[idx] * (1 - localP)).toFixed(2);
+        strokes.forEach((el, idx) => {
+          const start = idx * 0.5;
+          const localP = Math.max(0, Math.min(1, (progress - start) / 0.5));
+          el.style.strokeDashoffset = (lengths[idx] * (1 - localP)).toFixed(2);
         });
       }
 
-      function tick() {
-        measureTargetProgress();
-        // 스크롤 속도가 빠를수록 반응 계수 상승
-        const responseRate = Math.min(0.45, 0.14 + scrollVelocityBoost * 0.012);
-        currentProgress += (targetProgress - currentProgress) * responseRate;
-        scrollVelocityBoost *= 0.85;
+      window.addEventListener("scroll", renderSignature, { passive: true });
+      window.addEventListener("resize", renderSignature, { passive: true });
+      renderSignature();
+    })();
 
-        if (Math.abs(targetProgress - currentProgress) < 0.002) {
-          currentProgress = targetProgress;
-        }
-        applyProgress(currentProgress);
+    // 당근 후기 5종 탭 & 이전/다음 전환 컨트롤러
+    (function initCarrotReviews() {
+      const box = document.getElementById("carrotReviewBox");
+      if (!box) return;
+      const chips = Array.from(box.querySelectorAll(".review-chip-btn"));
+      const cards = Array.from(box.querySelectorAll(".review-slide-card"));
+      const prevBtn = document.getElementById("prevReviewBtn");
+      const nextBtn = document.getElementById("nextReviewBtn");
+      const counterEl = document.getElementById("reviewCounterText");
+      let activeIdx = 0;
 
-        if (Math.abs(targetProgress - currentProgress) > 0.001 || scrollVelocityBoost > 0.05) {
-          rafId = window.requestAnimationFrame(tick);
-        } else {
-          rafId = null;
-        }
+      function setReview(idx) {
+        activeIdx = (idx + cards.length) % cards.length;
+        chips.forEach((c, i) => c.classList.toggle("active", i === activeIdx));
+        cards.forEach((card, i) => card.classList.toggle("is-active", i === activeIdx));
+        if (counterEl) counterEl.textContent = `${activeIdx + 1} / ${cards.length}`;
       }
 
-      function onScroll() {
-        const nowY = window.scrollY || 0;
-        const speed = Math.abs(nowY - lastScrollY);
-        lastScrollY = nowY;
-        scrollVelocityBoost = Math.min(24, scrollVelocityBoost + speed * 0.35);
-        if (!rafId) {
-          rafId = window.requestAnimationFrame(tick);
-        }
-      }
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          setReview(Number(chip.dataset.ridx || 0));
+        });
+      });
 
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll, { passive: true });
-      measureTargetProgress();
-      applyProgress(targetProgress);
+      if (prevBtn) prevBtn.addEventListener("click", () => setReview(activeIdx - 1));
+      if (nextBtn) nextBtn.addEventListener("click", () => setReview(activeIdx + 1));
     })();
 
     // 4. 상담~인가 4단계 스크롤 연동 형광 점등 + 상위 줌인 포커스
