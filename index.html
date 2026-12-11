@@ -252,7 +252,7 @@
       margin-top: 8px;
     }
 
-    /* 순수 이미지 자동 전환 쇼케이스 (상황 설명·배지·탭 없이 잔상 효과로 빠르게 자동 전환) */
+    /* 순수 이미지 자동 전환 쇼케이스 (설명·배지·탭 없이 잔상 효과로 빠르게 자동 전환) */
     .pure-auto-card {
       position: relative;
       width: 100%;
@@ -282,7 +282,6 @@
       pointer-events: none;
     }
 
-    /* 직전 장이 잔상처럼 살짝 남아 있다가 사라지는 레이어 */
     .pure-slide.is-ghost {
       opacity: 0.28;
       transform: scale(0.985) translateX(-14px);
@@ -301,11 +300,11 @@
       z-index: 3;
     }
 
-    /* 속도감 타이포그래피 배너 */
+    /* 속도감 타이포그래피 배너 & 핵심 강조 카드 */
     .speed-banner {
       border-radius: 16px;
       overflow: hidden;
-      margin: 22px 0;
+      margin: 22px 0 18px;
       border: 1px solid var(--line);
       box-shadow: 0 10px 26px rgba(15, 37, 55, 0.08);
     }
@@ -316,54 +315,20 @@
       height: auto;
     }
 
-    /* 자가진단 체크리스트 */
-    .checklist {
-      display: grid;
-      gap: 10px;
-      margin: 18px 0 18px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 15px 16px;
+    .speed-callout {
+      padding: 18px 20px;
+      border-radius: 16px;
       background: #ffffff;
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      cursor: pointer;
-      font-size: 14.5px;
-      font-weight: 600;
-      line-height: 1.55;
-      transition: border-color 0.15s ease, background 0.15s ease;
-      user-select: none;
-    }
-
-    .check-item.checked {
-      border-color: var(--orange);
-      background: #fff7f0;
-    }
-
-    .check-item input {
-      margin-top: 3px;
-      accent-color: var(--orange);
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-
-    .diag-result {
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: var(--navy);
-      color: #ffffff;
+      border: 1.5px solid #ffd8b8;
       font-size: 14.5px;
       font-weight: 700;
-      line-height: 1.55;
+      color: var(--navy);
+      line-height: 1.65;
     }
 
-    .diag-result span {
-      color: #ff9d52;
+    .speed-callout strong {
+      color: var(--orange);
+      font-weight: 800;
     }
 
     /* 대표변호사 편지 */
@@ -837,7 +802,7 @@
       <a class="btn-primary" href="#consult-form">늦기 전에 내 상황 무료 점검하기 ↓</a>
     </section>
 
-    <!-- [2섹션] 자기상황 자각(인지) + 속도감 타이포그래피 -->
+    <!-- [2섹션] 자기상황 자각(인지) + 속도감 타이포그래피 (체크리스트 제거) -->
     <section class="section section-soft">
       <span class="kicker">지금 내 상황부터 마주하세요</span>
       <h2>장사하느라, 살아내느라<br />참 애쓰셨습니다.</h2>
@@ -849,27 +814,9 @@
         <img src="images/타이그래피_2.webp" alt="빠를수록 좋습니다" />
       </div>
 
-      <div class="checklist">
-        <label class="check-item">
-          <input type="checkbox" class="diag-check" value="독촉 전화·문자·추심 압박" />
-          <span>독촉 전화·문자·추심 압박 때문에 매일이 숨 막히고 일상이 흔들린다.</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="diag-check" value="고금리 이자·돌려막기로 생활고 심화" />
-          <span>매출 감소·고금리 이자·돌려막기로 원금이 줄지 않고 생활고가 깊어졌다.</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="diag-check" value="통장·급여·보증금 압류 우려" />
-          <span>통장·급여·매장 보증금 압류가 걱정되지만 어디서부터 시작할지 막막하다.</span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" class="diag-check" value="타지·공장형 사무실 불인가·기각 걱정" />
-          <span>타지장 사무실이나 공장형 사무실에 잘못 접수했다가 불인가·기각으로 시간만 날릴까 봐 걱정된다.</span>
-        </label>
-      </div>
-
-      <div class="diag-result">
-        현재 <span id="checkedCount">0</span>개 항목 체크됨 — <span id="diagMessage">지금 내 상황을 점검하고 불인가·기각 리스크를 미리 차단하세요.</span>
+      <div class="speed-callout">
+        독촉 전화와 압류 불안, 카드 돌려막기는 기다린다고 멈추지 않습니다.<br />
+        <strong>타지장·공장형 사무실</strong>에 잘못 접수해 시간을 허비하기 전에, 부산 현장을 정확히 아는 전문가와 처음부터 제대로 시작하세요.
       </div>
     </section>
 
@@ -985,7 +932,6 @@
           <input type="hidden" id="landingReferrer" name="referrer" value="" />
           <input type="hidden" id="incomeTypeVal" name="incomeType" value="자영업·소상공인" />
           <input type="hidden" id="debtRangeVal" name="debtRange" value="3천만~1억" />
-          <input type="hidden" id="checkedItemsVal" name="checked_risk_items" value="미선택" />
 
           <div class="field">
             <label>현재 소득 형태</label>
@@ -1182,38 +1128,7 @@
       stampEl.classList.add("stamped");
     }
 
-    // 5. 자가진단 체크리스트 + 폼 히든 필드 연동
-    const checks = document.querySelectorAll(".diag-check");
-    const checkedCountEl = document.getElementById("checkedCount");
-    const diagMessageEl = document.getElementById("diagMessage");
-    const checkedItemsVal = document.getElementById("checkedItemsVal");
-
-    function updateDiagnosis() {
-      const selectedValues = [];
-      checks.forEach((el) => {
-        const label = el.closest(".check-item");
-        if (label) label.classList.toggle("checked", el.checked);
-        if (el.checked && el.value) selectedValues.push(el.value);
-      });
-
-      const count = selectedValues.length;
-      checkedCountEl.textContent = count;
-      if (checkedItemsVal) {
-        checkedItemsVal.value = count > 0 ? selectedValues.join(", ") : "미선택";
-      }
-
-      if (count === 0) {
-        diagMessageEl.textContent = "지금 내 상황을 점검하고 불인가·기각 리스크를 미리 차단하세요.";
-      } else if (count <= 2) {
-        diagMessageEl.textContent = "독촉과 이자 부담이 커지기 전에 전문가와 방향을 잡는 것이 유리합니다.";
-      } else {
-        diagMessageEl.textContent = "지체할수록 손해가 커질 수 있습니다. 이룸에서 빠르게 점검해 보세요.";
-      }
-    }
-
-    checks.forEach((el) => el.addEventListener("change", updateDiagnosis));
-
-    // 6. 유효 DB 필터링 칩 + 구직·무직 메일 제목 우선순위 태그
+    // 5. 유효 DB 필터링 칩 + 구직·무직 메일 제목 우선순위 태그
     const formSubjectField = document.getElementById("formSubjectField");
     document.querySelectorAll("[data-target]").forEach((row) => {
       const targetInput = document.getElementById(row.dataset.target);
@@ -1232,7 +1147,7 @@
       });
     });
 
-    // 7. 연락처 자동 하이픈
+    // 6. 연락처 자동 하이픈
     const phoneInput = document.getElementById("clientPhone");
     phoneInput.addEventListener("input", (e) => {
       let digits = e.target.value.replace(/[^0-9]/g, "");
@@ -1244,7 +1159,7 @@
       e.target.value = digits;
     });
 
-    // 8. Formspree 비동기 제출 + Meta Pixel Lead 전환 발화
+    // 7. Formspree 비동기 제출 + Meta Pixel Lead 전환 발화
     const leadForm = document.getElementById("eroomLeadForm");
     const submitMsg = document.getElementById("submitMsg");
     const kakaoPrefer = document.getElementById("kakaoPrefer");
@@ -1283,7 +1198,6 @@
           leadForm.reset();
           kakaoPrefer.checked = true;
           privacyAgree.checked = true;
-          updateDiagnosis();
           document.querySelectorAll("[data-target]").forEach((row) => {
             const btns = row.querySelectorAll(".filter-chip-btn");
             const defaultBtn = btns[row.dataset.target === "debtRangeVal" ? 1 : 0];
