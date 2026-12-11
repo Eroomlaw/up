@@ -288,10 +288,16 @@
       to { width: 100%; }
     }
 
-    /* 비포/애프터 자동 슬라이드 스토리 카드 */
+    /* 비포/애프터 자동 슬라이드 스토리 카드 + 하단 브레이크 안착 강조 */
     .story-viewport {
       position: relative;
       margin-bottom: 22px;
+      border-radius: 22px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .story-viewport.is-docked {
+      box-shadow: 0 0 0 2px rgba(255, 138, 43, 0.55), 0 22px 46px rgba(8, 21, 32, 0.42);
     }
 
     .diagonal-card {
@@ -649,7 +655,6 @@
         transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* 스크롤 포커스 시 해당 박스에만 연한 오렌지 하이라이트 적용 */
     .merit-card.is-orange-focus {
       border-color: #ffb884;
       background: #fffaf5;
@@ -1752,7 +1757,7 @@
       updateReadProgress();
     })();
 
-    // 3. 타이핑 효과 + 자동 슬라이드 순환 스토리
+    // 3. 타이핑 효과 + 하단 브레이크 안착(1회 정지 후 스크롤 자유) 자동 슬라이드 스토리
     function startTyping(targetEl, fullText) {
       if (!targetEl) return;
       if (targetEl._typingTimer) {
@@ -1793,6 +1798,9 @@
       let currentIndex = 0;
       let timerId = null;
       let isInView = false;
+      let hasBrakedOnce = false;
+      let isAutoBraking = false;
+      let scrollStopTimer = null;
 
       function showSlide(nextIdx) {
         currentIndex = (nextIdx + cards.length) % cards.length;
@@ -1829,6 +1837,39 @@
           timerId = null;
         }
       }
+
+      // 카드 하단이 하단 고정 CTA 바(.sticky-cta, 약 86px) 바로 위에 딱 맞춰 안착하도록 브레이크 스냅
+      function dockToBottomOnce() {
+        if (hasBrakedOnce || isAutoBraking) return;
+        const rect = viewport.getBoundingClientRect();
+        const stickyClearance = 88;
+        const desiredBottom = window.innerHeight - stickyClearance;
+
+        // 뷰포트가 화면 하단 근처에 진입했을 때 1회만 부드럽게 하단 안착
+        if (rect.top < window.innerHeight * 0.72 && rect.bottom > desiredBottom - 40 && rect.bottom < window.innerHeight + 140) {
+          hasBrakedOnce = true;
+          isAutoBraking = true;
+          const delta = rect.bottom - desiredBottom;
+          viewport.classList.add("is-docked");
+
+          if (Math.abs(delta) > 6) {
+            window.scrollBy({ top: delta, behavior: "smooth" });
+          }
+
+          setTimeout(() => {
+            isAutoBraking = false;
+          }, 650);
+          setTimeout(() => {
+            viewport.classList.remove("is-docked");
+          }, 2400);
+        }
+      }
+
+      window.addEventListener("scroll", () => {
+        if (isAutoBraking) return;
+        clearTimeout(scrollStopTimer);
+        scrollStopTimer = setTimeout(dockToBottomOnce, 75);
+      }, { passive: true });
 
       buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
