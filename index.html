@@ -343,44 +343,49 @@
       color: var(--orange);
     }
 
-    /* 2. 후반부 애프터 4장 왼쪽 아래 각 업종별 강렬한 한마디 */
+    /* 2. 후반부 애프터 4장 하단 풀폭 2줄 카피 (아랫줄 글씨가 약 2/3 더 크게 화면을 꽉 채우는 구성) */
     .after-punchline {
       position: absolute;
-      left: 20px;
-      bottom: 22px;
+      left: 16px;
+      right: 16px;
+      bottom: 20px;
       z-index: 5;
       pointer-events: none;
-      max-width: 78%;
       text-align: left;
     }
 
-    .after-punch-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--navy);
-      color: #ffb067;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      margin-bottom: 7px;
-      box-shadow: 0 4px 12px rgba(8, 21, 32, 0.18);
-    }
-
     .after-punch-text {
-      font-size: clamp(24px, 6.4vw, 31px);
-      font-weight: 900;
-      line-height: 1.24;
-      letter-spacing: -0.035em;
-      color: var(--navy);
-      text-shadow:
-        0 2px 14px rgba(255, 255, 255, 0.98),
-        0 0 24px rgba(255, 255, 255, 0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
       transition: opacity 0.28s ease, transform 0.28s ease;
     }
 
-    .after-punch-text .accent {
+    .after-punch-line1 {
+      display: block;
+      font-size: clamp(20px, 5.3vw, 25px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      text-shadow:
+        0 2px 12px rgba(255, 255, 255, 0.98),
+        0 0 22px rgba(255, 255, 255, 0.96);
+    }
+
+    .after-punch-line2 {
+      display: block;
+      width: 100%;
+      font-size: clamp(33px, 8.9vw, 43px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.045em;
       color: var(--orange);
+      white-space: nowrap;
+      text-shadow:
+        0 2px 14px rgba(255, 255, 255, 0.99),
+        0 0 26px rgba(255, 255, 255, 0.97);
     }
 
     .after-punch-text.is-changing {
@@ -545,7 +550,7 @@
       opacity: 0.92;
     }
 
-    /* 당위성 카드 + 스크롤 시 은은한 오렌지빛 하이라이트 */
+    /* 당위성 카드 + 스크롤 시 시선을 따라 내부 컬러가 진해지는 하이라이트 */
     .merit-list {
       display: grid;
       gap: 14px;
@@ -580,55 +585,6 @@
       line-height: 1.65;
     }
 
-    /* 당근 실제 후기 소개 블록 */
-    .carrot-review-box {
-      margin-top: 16px;
-      background: #ffffff;
-      border: 1.5px solid #fed7aa;
-      border-left: 4px solid var(--orange);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 8px 20px rgba(15, 37, 55, 0.05);
-      transition: background-color 0.55s ease, border-color 0.55s ease;
-    }
-
-    .carrot-review-box.is-lit {
-      background: #fffaf5;
-      border-color: #fb923c;
-    }
-
-    .carrot-badge {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--orange);
-      background: #ffedd5;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .carrot-review-box h3 {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .carrot-quote {
-      font-size: 14px;
-      font-weight: 700;
-      color: #1e293b;
-      line-height: 1.62;
-      margin-bottom: 8px;
-    }
-
-    .carrot-meta {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
     .office-pin-box {
       margin-top: 16px;
       background: #ffffff;
@@ -645,8 +601,7 @@
       margin-bottom: 4px;
     }
 
-
-    /* 당근 실제 후기 5장 순수 캐러셀 (불필요한 설명 없이 사진만 전환) */
+    /* 당근 실제 후기 5장 순수 캐러셀 */
     .carrot-carousel-wrap {
       margin-top: 16px;
       background: #ffffff;
@@ -1222,7 +1177,7 @@
       </div>
     </section>
 
-    <!-- [5섹션] 희망의 완성: 업종별 4가지 강렬한 한마디 전환 & 상담 폼 -->
+    <!-- [5섹션] 희망의 완성: 업종별 4가지 2줄 풀폭 강렬한 한마디 & 상담 폼 -->
     <section class="section section-dark" id="consult-form">
       <span class="kicker">다음 웃음의 주인공은 당신입니다</span>
       <h2>빛의 굴레를 벗고,<br /><span class="accent">다시 환하게 웃으세요</span></h2>
@@ -1231,7 +1186,7 @@
         이룸이 끝까지 함께 응원하겠습니다.
       </p>
 
-      <!-- 애프터 4매 전환에 맞춰 왼쪽 아래 강렬한 한마디가 함께 바뀌는 쇼케이스 -->
+      <!-- 애프터 4매 전환에 맞춰 하단 2줄 풀폭 카피가 함께 바뀌는 쇼케이스 -->
       <div class="pure-auto-card" data-auto-carousel="after" data-interval="1900">
         <img class="pure-slide is-active" src="images/커피숍-애프터.webp" alt="환호하며 웃는 커피숍 사장님" />
         <img class="pure-slide" src="images/식당-애프터.webp" alt="기뻐하며 웃는 식당 사장님" />
@@ -1239,7 +1194,10 @@
         <img class="pure-slide" src="images/꽃집-애프터.webp" alt="꽃다발을 안고 활짝 웃는 꽃집 사장님" />
 
         <div class="after-punchline">
-          <div class="after-punch-text" id="afterPunchText">카페는 <span class="accent">다시 향기롭습니다.</span></div>
+          <div class="after-punch-text" id="afterPunchText">
+            <span class="after-punch-line1">카페는</span>
+            <span class="after-punch-line2">다시 향기롭습니다.</span>
+          </div>
         </div>
       </div>
 
@@ -1395,12 +1353,12 @@
       updateReadProgress();
     })();
 
-    // 3. 순수 이미지 잔상 자동 전환 + 애프터 4종 강렬한 한마디 동기화
+    // 3. 순수 이미지 잔상 자동 전환 + 애프터 4종 2줄 강렬한 한마디 동기화
     const afterPunchlines = [
-      { html: '카페는 <span class="accent">다시 향기롭습니다.</span>' },
-      { html: '식당은 <span class="accent">밥을 짓습니다.</span>' },
-      { html: '라이더는 <span class="accent">다시 달립니다.</span>' },
-      { html: '꽃집은 <span class="accent">활짝 핍니다.</span>' }
+      { html: '<span class="after-punch-line1">카페는</span><span class="after-punch-line2">다시 향기롭습니다.</span>' },
+      { html: '<span class="after-punch-line1">식당은</span><span class="after-punch-line2">다시 밥을 짓습니다.</span>' },
+      { html: '<span class="after-punch-line1">라이더는</span><span class="after-punch-line2">다시 달립니다.</span>' },
+      { html: '<span class="after-punch-line1">꽃집은</span><span class="after-punch-line2">다시 활짝 핍니다.</span>' }
     ];
 
     const afterTextEl = document.getElementById("afterPunchText");
@@ -1495,7 +1453,6 @@
     } else {
       nonMeritOrangeCards.forEach((el) => el.classList.add("is-lit"));
     }
-
 
     // 3-3. 당근 실제 후기 5장 캐러셀 제어
     (function initCarrotCarousel() {
