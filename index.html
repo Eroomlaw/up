@@ -227,7 +227,14 @@
     }
 
     .section-dark .lead {
-      color: #d6e0ea;
+      color: #e2e8f0;
+    }
+
+    .hero .lead {
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 600;
+      opacity: 0.98;
     }
 
     /* 1섹션 히어로 */
@@ -381,17 +388,13 @@
       transform: translateY(8px);
     }
 
-    /* 속도감 타이포그래피 배너: 화면 밖에서 빠르게 슝 들어와 반동으로 흔들리며 정지 */
+    /* 속도감 타이포그래피 배너: 항상 보이게 유지하면서 진입 시 빠르게 슝 들어와 반동으로 흔들림 */
     @keyframes speedZoomRecoil {
       0% {
-        opacity: 0;
-        transform: translateX(115%) skewX(-18deg) scale(1.06);
-        filter: blur(5px);
+        transform: translateX(72%) skewX(-16deg) scale(1.04);
       }
       52% {
-        opacity: 1;
         transform: translateX(-16px) skewX(6deg) scale(0.99);
-        filter: blur(0);
       }
       70% {
         transform: translateX(9px) skewX(-3.5deg) scale(1.01);
@@ -403,9 +406,7 @@
         transform: translateX(2px) skewX(-0.6deg) scale(1);
       }
       100% {
-        opacity: 1;
         transform: translateX(0) skewX(0deg) scale(1);
-        filter: blur(0);
       }
     }
 
@@ -415,13 +416,13 @@
       margin: 22px 0 18px;
       border: 1px solid var(--line);
       box-shadow: 0 12px 28px rgba(15, 37, 55, 0.12);
-      opacity: 0;
-      transform: translateX(115%) skewX(-18deg);
-      will-change: transform, opacity;
+      opacity: 1;
+      transform: translateX(0) skewX(0deg);
+      will-change: transform;
     }
 
-    .speed-banner.is-visible {
-      animation: speedZoomRecoil 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .speed-banner.is-recoil {
+      animation: speedZoomRecoil 0.74s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .speed-banner img {
@@ -552,19 +553,18 @@
     }
 
     .merit-card {
-      background: #ffffff;
-      border: 1.5px solid var(--line);
+      --eye-depth: 0;
+      background: color-mix(in srgb, #ffffff calc((1 - var(--eye-depth)) * 100%), #ffedd5 calc(var(--eye-depth) * 100%));
+      border: 1.5px solid color-mix(in srgb, var(--line) calc((1 - var(--eye-depth)) * 100%), #fb923c calc(var(--eye-depth) * 100%));
       border-radius: 16px;
       padding: 22px 20px;
       box-shadow: 0 6px 18px rgba(15, 37, 55, 0.04);
-      transition: background-color 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease, transform 0.55s ease;
+      transform: translateY(calc(var(--eye-depth) * -3px));
+      transition: background 0.18s ease-out, border-color 0.18s ease-out, box-shadow 0.2s ease-out, transform 0.18s ease-out;
     }
 
     .merit-card.is-lit {
-      background: #fff7ed;
-      border-color: #fdba74;
-      box-shadow: 0 10px 24px rgba(255, 107, 0, 0.14);
-      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(255, 107, 0, 0.18);
     }
 
     .merit-card h3 {
@@ -1161,7 +1161,7 @@
     <!-- [4섹션] 솔루션 제공 & 이룸에 맡겨야 하는 당위성 -->
     <section class="section section-soft" id="merit-section">
       <span class="kicker">한방에 해결하는 검증된 선택</span>
-      <h2>여러분의 가까이에 이룸이 있다.<br />부산 최고의 노하우로 끝냅니다</h2>
+      <h2>여러분 가까이에 이룸<br />부산 최고의 노하우로 끝냅니다</h2>
       <p class="lead">
         타지장 사무실이나 사건만 찍어내는 공장형 사무실로 모르고 접수하셨다 불인가·기각 맞고 아까운 시간 보내지 마세요.
       </p>
@@ -1239,8 +1239,7 @@
         <img class="pure-slide" src="images/꽃집-애프터.webp" alt="꽃다발을 안고 활짝 웃는 꽃집 사장님" />
 
         <div class="after-punchline">
-          <span class="after-punch-badge" id="afterPunchBadge">이룸의 실제 결과 · 커피숍</span>
-          <div class="after-punch-text" id="afterPunchText">커피숍은<br /><span class="accent">다시 웃을 수 있습니다.</span></div>
+          <div class="after-punch-text" id="afterPunchText">카페는 <span class="accent">다시 향기롭습니다.</span></div>
         </div>
       </div>
 
@@ -1398,25 +1397,12 @@
 
     // 3. 순수 이미지 잔상 자동 전환 + 애프터 4종 강렬한 한마디 동기화
     const afterPunchlines = [
-      {
-        badge: "이룸의 실제 결과 · 커피숍",
-        html: '커피숍은<br /><span class="accent">다시 웃을 수 있습니다.</span>'
-      },
-      {
-        badge: "이룸의 실제 결과 · 식당",
-        html: '식당은<br /><span class="accent">다리 뻗고 잡니다.</span>'
-      },
-      {
-        badge: "이룸의 실제 결과 · 배달",
-        html: '배달은<br /><span class="accent">다시 달립니다.</span>'
-      },
-      {
-        badge: "이룸의 실제 결과 · 꽃집",
-        html: '꽃집은<br /><span class="accent">다시 활짝 핍니다.</span>'
-      }
+      { html: '카페는 <span class="accent">다시 향기롭습니다.</span>' },
+      { html: '식당은 <span class="accent">밥을 짓습니다.</span>' },
+      { html: '라이더는 <span class="accent">다시 달립니다.</span>' },
+      { html: '꽃집은 <span class="accent">활짝 핍니다.</span>' }
     ];
 
-    const afterBadgeEl = document.getElementById("afterPunchBadge");
     const afterTextEl = document.getElementById("afterPunchText");
 
     document.querySelectorAll("[data-auto-carousel]").forEach((card) => {
@@ -1440,42 +1426,63 @@
           }
         });
 
-        if (isAfter && afterBadgeEl && afterTextEl) {
+        if (isAfter && afterTextEl) {
           const item = afterPunchlines[current];
           afterTextEl.classList.add("is-changing");
           setTimeout(() => {
-            afterBadgeEl.textContent = item.badge;
             afterTextEl.innerHTML = item.html;
             afterTextEl.classList.remove("is-changing");
-          }, 180);
+          }, 160);
         }
       }, intervalMs);
     });
 
-    // 3-1. 타이그래피_2 배너 스크롤 진입 시 고속 슬라이드 인 + 반동 흔들림 발동
+    // 3-1. 타이그래피_2 배너: 항상 보이게 유지하면서 화면 진입 시 슝 들어와 반동 흔들림
     const speedBannerEl = document.getElementById("speedBanner");
-    if (speedBannerEl) {
-      if ("IntersectionObserver" in window) {
-        const speedObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                speedBannerEl.classList.add("is-visible");
-                speedObserver.unobserve(speedBannerEl);
-              }
-            });
-          },
-          { threshold: 0.25 }
-        );
-        speedObserver.observe(speedBannerEl);
-      } else {
-        speedBannerEl.classList.add("is-visible");
+    let wasSpeedInView = false;
+    function checkSpeedBannerRecoil() {
+      if (!speedBannerEl) return;
+      const rect = speedBannerEl.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const inView = rect.top < vh * 0.85 && rect.bottom > 0;
+      if (inView && !wasSpeedInView) {
+        speedBannerEl.classList.remove("is-recoil");
+        void speedBannerEl.offsetWidth;
+        speedBannerEl.classList.add("is-recoil");
       }
+      wasSpeedInView = inView;
+    }
+    window.addEventListener("scroll", checkSpeedBannerRecoil, { passive: true });
+    window.addEventListener("resize", checkSpeedBannerRecoil, { passive: true });
+    checkSpeedBannerRecoil();
+
+    // 3-2. 여러분 가까이에 이룸 하단 3개 박스: 스크롤 과정에 따라 시선을 따라 내부 컬러가 점점 진해지는 효과
+    const meritBoxes = Array.from(document.querySelectorAll("#merit-section .merit-card"));
+    const nonMeritOrangeCards = Array.from(document.querySelectorAll(".scroll-orange-card")).filter(
+      (el) => !el.classList.contains("merit-card")
+    );
+
+    function updateEyeTrackingMeritDepth() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const eyeCenter = vh * 0.56;
+
+      meritBoxes.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.top + rect.height * 0.5;
+        const dist = Math.abs(eyeCenter - cardCenter);
+        const maxRange = vh * 0.48;
+        const rawDepth = Math.max(0, Math.min(1, 1 - dist / maxRange));
+        const depth = Math.pow(rawDepth, 1.15);
+        card.style.setProperty("--eye-depth", depth.toFixed(3));
+        card.classList.toggle("is-lit", depth > 0.25);
+      });
     }
 
-    // 3-2. 스크롤 시 당위성 카드 & 당근 후기 박스 은은한 오렌지빛 전환
-    const orangeCards = document.querySelectorAll(".scroll-orange-card");
-    if ("IntersectionObserver" in window && orangeCards.length > 0) {
+    window.addEventListener("scroll", updateEyeTrackingMeritDepth, { passive: true });
+    window.addEventListener("resize", updateEyeTrackingMeritDepth, { passive: true });
+    updateEyeTrackingMeritDepth();
+
+    if ("IntersectionObserver" in window && nonMeritOrangeCards.length > 0) {
       const orangeObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -1484,9 +1491,9 @@
         },
         { threshold: 0.35 }
       );
-      orangeCards.forEach((el) => orangeObserver.observe(el));
+      nonMeritOrangeCards.forEach((el) => orangeObserver.observe(el));
     } else {
-      orangeCards.forEach((el) => el.classList.add("is-lit"));
+      nonMeritOrangeCards.forEach((el) => el.classList.add("is-lit"));
     }
 
 
